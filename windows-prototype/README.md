@@ -1,13 +1,17 @@
 # Windows prototype — Rust + Qt Quick
 
-This is an isolated proof of concept. It does not modify or replace the original Linux/Quickshell application.
+This folder contains the first native Windows host slice for the Claude Panel port. It does not yet include the original panel UI, overlay behavior, terminal, or multi-agent features.
 
-## What it validates
+## Implemented in this slice
 
-- A native Qt Quick window.
+- Native Qt Quick window hosted by Rust.
 - QML module registration through CXX-Qt.
-- A Rust-backed QObject exposed to QML.
-- A QML button invoking a Rust method and updating a property.
+- Rust-backed `PanelController` QObject exposed to QML.
+- Rust/QML counter actions (`increment` and `reset_counter`).
+- Windows application identity set to `ClaudePanel` / `Claude Panel`.
+- Per-user application data directory resolved from `%LOCALAPPDATA%\\ClaudePanel`, with a `%USERPROFILE%` fallback.
+- File and stderr logging for startup, event-loop entry, and shutdown.
+- QML display of the resolved data and log paths.
 
 ## Target toolchain
 
@@ -16,12 +20,11 @@ This is an isolated proof of concept. It does not modify or replace the original
 - Visual Studio 2022 Build Tools with the Desktop development with C++ workload.
 - Rust stable via rustup.
 - Qt 6.12 for MSVC 2022 64-bit, including Qt Quick and Qt Quick Controls.
-- CMake 3.24+ is not required for this Cargo-only prototype.
-- Qt's `qmake.exe` must be discoverable through `PATH` or `QMAKE`.
+- Cargo-only build; CMake is not required for this prototype.
 
 ## Build
 
-Open an **x64 Native Tools Command Prompt for VS 2022** (or a CMD with the MSVC x64 environment loaded), enter this folder from the repository root, and configure the Qt environment. Adjust the Qt path to the actual installation:
+Open an **x64 Native Tools Command Prompt for VS 2022**, enter this folder from the repository root, and configure Qt:
 
 ```cmd
 cd windows-prototype
@@ -29,22 +32,21 @@ set QMAKE=C:\Qt\6.12.1\msvc2022_64\bin\qmake.exe
 set PATH=C:\Qt\6.12.1\msvc2022_64\bin;%PATH%
 
 qmake --version
-rustup target add x86_64-pc-windows-msvc
 cargo run
 ```
 
-If Qt was installed in a different directory, replace the path above. The Qt kit must match the MSVC toolchain and architecture.
+Adjust the Qt path if it differs on your machine.
 
 ## Expected result
 
-A window titled **Claude Panel — Windows prototype** appears. Its button calls a method implemented in Rust; the counter displayed in QML increments.
+A window titled **Claude Panel — Windows host** appears. It displays the application data and log paths. The counter buttons exercise the Rust controller. **Exit application** closes the Qt event loop.
 
-## Status
+The log is written to:
 
-Validated manually on Windows: Cargo build completed, the Qt Quick window opened, and the QML button successfully invoked the Rust backend and incremented the counter. This validates only the minimal proof of concept, not the original panel port.
+`%LOCALAPPDATA%\\ClaudePanel\\claude-panel.log`
 
-## References
+If `LOCALAPPDATA` is unavailable, the host falls back to `%USERPROFILE%\\ClaudePanel`, then the system temporary directory.
 
-- https://kdab.github.io/cxx-qt/book/getting-started/index.html
-- https://kdab.github.io/cxx-qt/book/getting-started/4-cargo-executable.html
-- https://doc.qt.io/qt-6/windows.html
+## Validation status
+
+The original minimal proof of concept was manually built and tested on Windows. This host slice is newly committed and still requires a fresh Windows build and manual verification. Do not treat the host changes as validated until those checks pass.
