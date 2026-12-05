@@ -13,10 +13,10 @@ Window {
     property var availableScreens: Qt.application.screens
     screen: Qt.application.screens.length > 0 ? Qt.application.screens[0] : null
 
-    width: screen ? Math.min(1380, Math.max(640, screen.geometry.width - 80)) : 1000
-    height: screen ? Math.min(770, Math.max(520, screen.geometry.height - 80)) : 700
-    x: screen ? screen.geometry.x + Math.round((screen.geometry.width - width) / 2) : 100
-    y: screen ? screen.geometry.y + Math.round((screen.geometry.height - height) / 2) : 100
+    width: screen ? Math.min(1380, Math.max(640, screen.width - 80)) : 1000
+    height: screen ? Math.min(770, Math.max(520, screen.height - 80)) : 700
+    x: screen ? screen.virtualX + Math.round((screen.width - width) / 2) : 100
+    y: screen ? screen.virtualY + Math.round((screen.height - height) / 2) : 100
 
     visible: true
     title: "Claude Panel"
@@ -80,10 +80,10 @@ Window {
                         if (index < 0 || index >= root.availableScreens.length)
                             return
                         root.screen = root.availableScreens[index]
-                        root.x = root.screen.geometry.x
-                            + Math.round((root.screen.geometry.width - root.width) / 2)
-                        root.y = root.screen.geometry.y
-                            + Math.round((root.screen.geometry.height - root.height) / 2)
+                        root.x = root.screen.virtualX
+                            + Math.round((root.screen.width - root.width) / 2)
+                        root.y = root.screen.virtualY
+                            + Math.round((root.screen.height - root.height) / 2)
                     }
                 }
 
@@ -91,8 +91,8 @@ Window {
                     text: "Center"
                     onClicked: {
                         if (!root.screen) return
-                        root.x = root.screen.geometry.x + Math.round((root.screen.geometry.width - root.width) / 2)
-                        root.y = root.screen.geometry.y + Math.round((root.screen.geometry.height - root.height) / 2)
+                        root.x = root.screen.virtualX + Math.round((root.screen.width - root.width) / 2)
+                        root.y = root.screen.virtualY + Math.round((root.screen.height - root.height) / 2)
                     }
                 }
 
@@ -134,8 +134,8 @@ Window {
                 Label {
                     text: root.screen
                         ? root.screen.name + " · "
-                          + root.screen.geometry.width + " × "
-                          + root.screen.geometry.height
+                          + root.screen.width + " × "
+                          + root.screen.height
                         : "Screen unavailable"
                     color: "#aaaeb8"
                     font.pixelSize: 12
