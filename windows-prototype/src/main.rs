@@ -1,12 +1,8 @@
 mod backend;
 mod host;
 
-#[cxx::bridge]
-mod qt_setup {
-    unsafe extern "C++" {
-        include!("alpha_buffer.h");
-        fn enable_quick_alpha_buffer();
-    }
+unsafe extern "C" {
+    fn enable_quick_alpha_buffer();
 }
 
 use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QString, QUrl};
@@ -16,7 +12,9 @@ fn main() {
     host::log(&paths, "INFO", "Claude Panel host starting");
 
     // Must run before the first QQuickWindow is constructed by the QML engine.
-    qt_setup::enable_quick_alpha_buffer();
+    unsafe {
+        enable_quick_alpha_buffer();
+    }
     host::log(&paths, "INFO", "Qt Quick default alpha buffer enabled");
 
     let mut app = QGuiApplication::new();
