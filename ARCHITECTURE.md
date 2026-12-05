@@ -33,7 +33,7 @@ Qt 6.12 documenta soporte para Windows 10 1809+ y Windows 11 x64 con MSVC 2022. 
 
 ### 3. Integración con Windows
 
-- API Win32 mediante crates de Rust compatibles para enumeración de monitores, ventanas, foco, estilos y comportamiento topmost.
+- API Win32 mediante crates de Rust compatibles para ventanas, foco, estilos y regiones interactivas del overlay. La ventana principal usa el comportamiento estándar de Windows y no fuerza Always on Top.
 - ConPTY para la terminal integrada; requiere Windows 10 1809 o posterior.
 - Rutas de configuración y datos derivadas de las carpetas conocidas de Windows, no de XDG.
 - Procesos iniciados directamente desde Rust, sin Bash como dependencia.
@@ -56,7 +56,7 @@ CXX-Qt documenta integración con Cargo y CMake. Para el prototipo Cargo-only se
 2. Compilar un QObject Rust con CXX-Qt en Windows.
 3. Cargar un QML mínimo desde el ejecutable.
 4. Verificar resolución de imports QML y despliegue con `windeployqt`.
-5. Confirmar el comportamiento real de ventanas overlay/topmost en Windows.
+5. Confirmar el comportamiento real de la ventana estándar y del overlay transparente en Windows.
 6. Elegir e integrar una capa visual de terminal sobre ConPTY; ConPTY proporciona el pseudoterminal, no el widget visual.
 7. Verificar los paths reales de Claude Code en Windows antes de implementar migración de sesiones/configuración.
 
@@ -71,4 +71,4 @@ CXX-Qt documenta integración con Cargo y CMake. Para el prototipo Cargo-only se
 
 ## Estado
 
-Esta arquitectura es una base documentada. El prototipo mínimo Rust + CXX-Qt + Qt Quick/QML ya fue compilado y ejecutado manualmente en Windows. La primera capa del host (identidad Qt, rutas por usuario, logging y controlador Rust/QML) está compilada y validada manualmente en Windows. La primera prueba de ventana sin bordes, Always on Top y selección de monitor ya está publicada; falta validarla en el equipo Windows. El overlay transparente con regiones click-through y el port de la interfaz original siguen pendientes.
+Esta arquitectura es una base documentada. El prototipo mínimo Rust + CXX-Qt + Qt Quick/QML ya fue compilado y ejecutado manualmente en Windows. La primera capa del host (identidad Qt, rutas por usuario, logging y controlador Rust/QML) está compilada y validada manualmente en Windows. La ventana sin bordes ya fue validada visualmente. Se retiraron Always on Top y la selección manual de monitores para mantener el comportamiento estándar de Windows; estos últimos cambios están pendientes de recompilación y prueba. El overlay transparente con regiones click-through y el port de la interfaz original siguen pendientes.
