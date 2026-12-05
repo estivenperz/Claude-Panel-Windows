@@ -21,9 +21,10 @@ This is an isolated proof of concept. It does not modify or replace the original
 
 ## Build
 
-Open a **Developer PowerShell for VS 2022** and configure the Qt environment. Adjust the Qt path to the actual installation:
+Open a **Developer PowerShell for VS 2022**, enter this folder from the repository root, and configure the Qt environment. Adjust the Qt path to the actual installation:
 
 ```powershell
+cd .\\windows-prototype
 $env:QMAKE = "C:\Qt\6.12.0\msvc2022_64\bin\qmake.exe"
 $env:PATH = "C:\Qt\6.12.0\msvc2022_64\bin;$env:PATH"
 
