@@ -21,12 +21,12 @@ This is an isolated proof of concept. It does not modify or replace the original
 
 ## Build
 
-Open a **Developer PowerShell for VS 2022**, enter this folder from the repository root, and configure the Qt environment. Adjust the Qt path to the actual installation:
+Open an **x64 Native Tools Command Prompt for VS 2022** (or a CMD with the MSVC x64 environment loaded), enter this folder from the repository root, and configure the Qt environment. Adjust the Qt path to the actual installation:
 
-```powershell
-cd .\\windows-prototype
-$env:QMAKE = "C:\Qt\6.12.0\msvc2022_64\bin\qmake.exe"
-$env:PATH = "C:\Qt\6.12.0\msvc2022_64\bin;$env:PATH"
+```cmd
+cd windows-prototype
+set QMAKE=C:\Qt\6.12.1\msvc2022_64\bin\qmake.exe
+set PATH=C:\Qt\6.12.1\msvc2022_64\bin;%PATH%
 
 qmake --version
 rustup target add x86_64-pc-windows-msvc
@@ -41,7 +41,7 @@ A window titled **Claude Panel — Windows prototype** appears. Its button calls
 
 ## Status
 
-Scaffold created from the CXX-Qt 0.10 getting-started API. Not yet compiled or executed. The first build must be verified on Windows before this scaffold is considered validated.
+Validated manually on Windows: Cargo build completed, the Qt Quick window opened, and the QML button successfully invoked the Rust backend and incremented the counter. This validates only the minimal proof of concept, not the original panel port.
 
 ## References
 
