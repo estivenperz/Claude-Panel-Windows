@@ -33,7 +33,7 @@ Qt 6.12 documenta soporte para Windows 10 1809+ y Windows 11 x64 con MSVC 2022. 
 
 ### 3. Integración con Windows
 
-- API Win32 mediante crates de Rust compatibles para ventanas, foco, estilos y regiones interactivas del overlay. La ventana principal usa el comportamiento estándar de Windows y no fuerza Always on Top.
+- Qt Quick fullscreen transparente para el overlay. Toda la superficie conserva la captura de entrada; las zonas visualmente transparentes no son click-through. La ventana no fuerza Always on Top.
 - ConPTY para la terminal integrada; requiere Windows 10 1809 o posterior.
 - Rutas de configuración y datos derivadas de las carpetas conocidas de Windows, no de XDG.
 - Procesos iniciados directamente desde Rust, sin Bash como dependencia.
