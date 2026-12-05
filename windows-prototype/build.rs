@@ -25,7 +25,7 @@ fn main() {
         .files(["src/backend.rs"])
         .cc_builder(|cc| {
             cc.include("include");
-            cc.include(qt_quick_include);
+            cc.include(qt_quick_include.clone());
             cc.file("src/alpha_buffer.cpp");
         })
         .build();
