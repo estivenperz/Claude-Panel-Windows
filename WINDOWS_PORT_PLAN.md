@@ -75,7 +75,8 @@ Estado: primera prueba de ventana nativa publicada; validación manual pendiente
 - [x] Validar visualmente en Windows que la ventana aparece sin marco.
 - [x] Retirar Always on Top y el selector de monitores; usar comportamiento estándar de ventana Windows.
 - [ ] Recompilar y validar que otras ventanas pueden quedar por encima del panel.
-- [ ] Implementar overlay transparente con regiones interactivas selectivas mediante integración Win32.
+- [x] Definir overlay fullscreen transparente que captura entrada en toda su superficie; las zonas transparentes son solo visuales y bloquean el escritorio.
+- [ ] Validar foco, activación, transparencia, cambios de resolución y desconexión de monitores.
 - [ ] Validar foco, activación, transparencia, cambios de resolución y desconexión de monitores.
 
 ### Hito 5 — Integración de la UI
