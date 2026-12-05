@@ -71,4 +71,4 @@ CXX-Qt documenta integración con Cargo y CMake. Para el prototipo Cargo-only se
 
 ## Estado
 
-Esta arquitectura es una base documentada, no una validación de compilación. El prototipo Windows sigue pendiente.
+Esta arquitectura es una base documentada. El prototipo mínimo Rust + CXX-Qt + Qt Quick/QML ya fue compilado y ejecutado manualmente en Windows; la apertura de ventana y la comunicación QML → Rust fueron verificadas. El host completo y el port de la interfaz original siguen pendientes.
