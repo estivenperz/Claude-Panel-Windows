@@ -42,7 +42,7 @@ La inspección previa identificó estos componentes y dependencias:
 
 - [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
 - [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
-- [ ] **Hito 3 — Host de aplicación:** implementar ciclo de vida, carga QML, configuración y logging (diseño inicial documentado en `WINDOWS_PORT_PLAN.md`).
+- [ ] **Hito 3 — Host de aplicación:** primera capa implementada en Rust/QML (identidad, rutas por usuario, logging y controlador); pendiente de compilación y prueba manual en Windows.
 - [ ] **Hito 4 — Port de ventanas:** comportamiento del panel, overlay, topmost y detección de monitores.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
 - [ ] **Hito 6 — Terminal:** integrar ConPTY y validar interacción con Claude Code.
@@ -107,3 +107,13 @@ La inspección previa identificó estos componentes y dependencias:
 - `scripts/bridge.py` conserva un esquema de eventos JSON reutilizable, pero su directorio runtime predeterminado y el descubrimiento de sesiones/rutas deben adaptarse y probarse en Windows.
 - Creado `WINDOWS_PORT_PLAN.md` con el mapa de reutilización, sustituciones y orden de implementación.
 - **Resultado:** auditoría estática ampliada; todavía no se ha portado ni ejecutado ningún componente visual original. El prototipo mínimo sigue siendo el único código probado en Windows.
+
+
+### 2026-12-05 — Primera implementación del host Windows
+
+- Añadido `windows-prototype/src/host.rs` para resolver el directorio de datos por usuario (`%LOCALAPPDATA%\\ClaudePanel`, con fallback) y registrar eventos en `claude-panel.log` además de stderr.
+- Sustituido el objeto de prueba `PanelBackend` por `PanelController`, con propiedades de estado, rutas de datos y log, y acciones Rust para incrementar/restablecer el contador.
+- El host establece el nombre de aplicación Qt (`ClaudePanel` / `Claude Panel`), registra inicio, entrada al event loop y salida, y devuelve el código de salida del loop.
+- Actualizada la ventana QML para mostrar las rutas, comprobar el controlador Rust y cerrar mediante `Qt.quit()`.
+- Actualizado el README con comandos CMD y ruta de log esperada.
+- **Estado:** cambios publicados en `windows-port`; no se dispone de ejecución Windows desde esta sesión. La compilación, carga QML, creación del log y cierre limpio siguen pendientes de validación en el equipo Windows. No se marca el Hito 3 como completado.
