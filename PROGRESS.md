@@ -61,6 +61,10 @@ La inspección previa identificó estos componentes y dependencias:
 - Añadido `ARCHITECTURE.md` con capas, plataforma objetivo, riesgos y referencias técnicas.
 - **Estado:** scaffold de código creado en GitHub; todavía no se ha compilado ni ejecutado. No marcar como prototipo validado hasta obtener salida real de compilación y comprobar la ventana.
 
+- Revisados los archivos del scaffold publicados en la rama y ajustada la guía para ejecutar desde `windows-prototype/`.
+- La compilación sigue pendiente porque no se dispone de una sesión de ejecución Windows conectada a este trabajo; no se ha simulado ni declarado una prueba exitosa.
+
+
 ### 2026-12-04 — Hito 1: validación documental de arquitectura
 
 - Revisada la documentación oficial de Qt 6.12: Windows 10 1809+ y Windows 11 x64 con MSVC 2022 están soportados.
