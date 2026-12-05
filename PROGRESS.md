@@ -51,6 +51,16 @@ La inspección previa identificó estos componentes y dependencias:
 
 ## Historial
 
+### 2026-12-04 — Prototipo mínimo preparado
+
+- Revisada la guía oficial de CXX-Qt para la ruta Cargo-only y su ejemplo de QObject Rust consumido desde QML.
+- Se ajustó la decisión de build: el spike usa Cargo-only para reducir complejidad; CMake queda reservado para cuando sea necesario.
+- Creado `windows-prototype/` con Cargo.toml, build.rs, backend Rust, entrada de aplicación Qt y una vista QML mínima.
+- La vista de prueba muestra una ventana y un contador cuyo valor se incrementa llamando a un método Rust desde QML.
+- Añadido `windows-prototype/README.md` con requisitos y comandos para compilar en Developer PowerShell.
+- Añadido `ARCHITECTURE.md` con capas, plataforma objetivo, riesgos y referencias técnicas.
+- **Estado:** scaffold de código creado en GitHub; todavía no se ha compilado ni ejecutado. No marcar como prototipo validado hasta obtener salida real de compilación y comprobar la ventana.
+
 ### 2026-12-04 — Hito 1: validación documental de arquitectura
 
 - Revisada la documentación oficial de Qt 6.12: Windows 10 1809+ y Windows 11 x64 con MSVC 2022 están soportados.
