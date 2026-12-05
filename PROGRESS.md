@@ -51,6 +51,17 @@ La inspección previa identificó estos componentes y dependencias:
 
 ## Historial
 
+### 2026-12-04 — Hito 1: validación documental de arquitectura
+
+- Revisada la documentación oficial de Qt 6.12: Windows 10 1809+ y Windows 11 x64 con MSVC 2022 están soportados.
+- Confirmado que Qt 6.12 será la última versión con soporte de Windows 10.
+- Revisada la documentación de CXX-Qt: el proyecto se prueba en Windows x64 y ofrece integración con Cargo o CMake.
+- Identificada una precaución de ABI/runtime en MSVC: mantener consistente el runtime Release (/MD) entre Rust y Qt, incluso en builds de depuración, siguiendo la guía de CXX-Qt.
+- Confirmado que ConPTY requiere Windows 10 1809 o posterior.
+- Documentada la arquitectura propuesta en `ARCHITECTURE.md`.
+- **Resultado:** validación documental favorable; no equivale a compilación o ejecución real.
+- **Pendiente:** validar el prototipo mínimo en el equipo Windows del usuario.
+
 ### 2026-12-04 — Inicio del registro y selección de arquitectura
 
 - Confirmada la opción A: Rust + Qt 6/QML.
