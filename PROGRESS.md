@@ -10,7 +10,7 @@
 - **Objetivo de la primera fase:** réplica funcional y visual del Claude Panel original en Windows; la expansión a múltiples agentes queda para una fase posterior.
 - **Arquitectura elegida:** Rust + Qt 6/QML.
 - **Plataforma:** aplicación nativa Windows 10/11, sin WSL.
-- **Estado de implementación:** todavía no iniciado; fase de diseño y validación técnica.
+- **Estado de implementación:** prototipo mínimo compilado y ejecutado en Windows; comunicación Rust ↔ QML verificada manualmente.
 - **Última actualización:** 2026-12-04.
 
 ## Decisiones confirmadas
@@ -40,8 +40,8 @@ La inspección previa identificó estos componentes y dependencias:
 
 ## Próximos hitos
 
-- [ ] **Hito 1 — Validación técnica:** verificar compatibilidad de Qt 6, CXX-Qt, Rust y toolchain MSVC en Windows.
-- [ ] **Hito 2 — Prototipo mínimo:** abrir una ventana Qt Quick/QML desde un ejecutable con backend Rust.
+- [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
+- [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
 - [ ] **Hito 3 — Host de aplicación:** definir ciclo de vida, carga QML, configuración y logging.
 - [ ] **Hito 4 — Port de ventanas:** comportamiento del panel, overlay, topmost y detección de monitores.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
@@ -64,6 +64,16 @@ La inspección previa identificó estos componentes y dependencias:
 - Revisados los archivos del scaffold publicados en la rama y ajustada la guía para ejecutar desde `windows-prototype/`.
 - La compilación sigue pendiente porque no se dispone de una sesión de ejecución Windows conectada a este trabajo; no se ha simulado ni declarado una prueba exitosa.
 
+
+### 2026-12-04 — Hitos 1 y 2: prototipo mínimo validado en Windows
+
+- Instalado Qt 6.12.1 MSVC 2022 x64, Visual Studio 2022 con herramientas C++ y Rust stable en Windows.
+- Corregidos dos errores de compilación Rust en `windows-prototype/src/main.rs` (uso de `engine` y binding mutable).
+- `cargo run` completó correctamente: `Finished dev profile` y lanzó `target\\debug\\claude-panel-windows-prototype.exe`.
+- Confirmada manualmente la apertura de la ventana `Claude Panel — Windows prototype`.
+- Confirmada manualmente la comunicación QML → Rust: al pulsar `Call Rust backend`, el contador incrementa correctamente.
+- **Resultado:** prototipo mínimo validado en ejecución nativa Windows, sin WSL. Esto valida el camino técnico Rust + Qt Quick/QML, no la migración funcional/visual del panel original.
+- **Pendiente:** comprobar el cierre limpio de la aplicación y comenzar el host de aplicación / port de la interfaz original.
 
 ### 2026-12-04 — Hito 1: validación documental de arquitectura
 
