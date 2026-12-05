@@ -10,7 +10,7 @@
 - **Objetivo de la primera fase:** réplica funcional y visual del Claude Panel original en Windows; la expansión a múltiples agentes queda para una fase posterior.
 - **Arquitectura elegida:** Rust + Qt 6/QML.
 - **Plataforma:** aplicación nativa Windows 10/11, sin WSL.
-- **Estado de implementación:** host nativo Windows compilado y ejecutado; rutas, logging y comunicación Rust ↔ QML verificadas manualmente.
+- **Estado de implementación:** host nativo Windows compilado y ejecutado; rutas, logging y comunicación Rust ↔ QML verificadas manualmente. Primera ventana sin bordes validada visualmente; ajustes de ventana estándar publicados, pendientes de nueva prueba.
 - **Última actualización:** 2026-12-05.
 
 ## Decisiones confirmadas
@@ -43,7 +43,7 @@ La inspección previa identificó estos componentes y dependencias:
 - [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
 - [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
 - [x] **Hito 3 — Host de aplicación:** compilación y ejecución verificadas en Windows; identidad de aplicación, rutas por usuario, logging, propiedades QML y acciones del controlador comprobadas manualmente.
-- [ ] **Hito 4 — Port de ventanas:** primera prueba publicada con ventana sin bordes, Always on Top y selección de monitor; pendiente de compilación y validación manual en Windows. El overlay transparente con zonas click-through requiere integración Win32.
+- [ ] **Hito 4 — Port de ventanas:** ventana sin bordes validada visualmente; se retiraron Always on Top y el selector de monitores por decisión de producto. Los últimos ajustes están publicados y pendientes de recompilación. El overlay transparente con zonas click-through requiere integración Win32.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
 - [ ] **Hito 6 — Terminal:** integrar ConPTY y validar interacción con Claude Code.
 - [ ] **Hito 7 — Paridad funcional/visual:** migrar el resto de funciones y ejecutar pruebas comparativas.
@@ -137,3 +137,14 @@ La inspección previa identificó estos componentes y dependencias:
 - Actualizada la ventana QML para mostrar las rutas, comprobar el controlador Rust y cerrar mediante `Qt.quit()`.
 - Actualizado el README con comandos CMD y ruta de log esperada.
 - **Estado:** cambios publicados en `windows-port`; no se dispone de ejecución Windows desde esta sesión. La compilación, carga QML, creación del log y cierre limpio siguen pendientes de validación en el equipo Windows. No se marca el Hito 3 como completado.
+
+
+### 2026-12-05 — Ajuste de comportamiento de ventana para Windows
+
+- Confirmación visual del usuario: la ventana aparece sin bordes y el host funciona.
+- Decisión de producto: no mantener la ventana siempre encima de otras aplicaciones.
+- Decisión de producto: no mostrar un selector de monitores; Windows gestionará la pantalla de apertura de la ventana.
+- Actualizado `main.qml`: retirado `Qt.WindowStaysOnTopHint`, retirado `Qt.Tool`, eliminado el selector y la información de monitor; se conserva el centrado inicial en la pantalla principal.
+- Se conserva la ventana sin bordes, el botón Exit y las pruebas del controlador Rust ↔ QML.
+- **Commit:** `6cf7b44a12c0faaba6adc9c7e710c4716c22ee44`.
+- **Pendiente:** ejecutar de nuevo `cargo run` y confirmar que la ventana se comporta como una ventana normal, sin quedarse encima de otras aplicaciones. El Hito 4 sigue abierto.
