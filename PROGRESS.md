@@ -11,7 +11,7 @@
 - **Arquitectura elegida:** Rust + Qt 6/QML.
 - **Plataforma:** aplicación nativa Windows 10/11, sin WSL.
 - **Estado de implementación:** prototipo mínimo compilado y ejecutado en Windows; comunicación Rust ↔ QML verificada manualmente.
-- **Última actualización:** 2026-12-04.
+- **Última actualización:** 2026-12-05.
 
 ## Decisiones confirmadas
 
@@ -42,7 +42,7 @@ La inspección previa identificó estos componentes y dependencias:
 
 - [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
 - [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
-- [ ] **Hito 3 — Host de aplicación:** definir ciclo de vida, carga QML, configuración y logging.
+- [ ] **Hito 3 — Host de aplicación:** implementar ciclo de vida, carga QML, configuración y logging (diseño inicial documentado en `WINDOWS_PORT_PLAN.md`).
 - [ ] **Hito 4 — Port de ventanas:** comportamiento del panel, overlay, topmost y detección de monitores.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
 - [ ] **Hito 6 — Terminal:** integrar ConPTY y validar interacción con Claude Code.
@@ -93,3 +93,17 @@ La inspección previa identificó estos componentes y dependencias:
 - Confirmado que la primera fase busca replicar Claude Panel; multiagente se pospone.
 - Registrada la auditoría de dependencias Linux/Quickshell como línea base.
 - No se han realizado cambios de código ni se ha validado todavía el prototipo.
+
+
+### 2026-12-05 — Auditoría ampliada del código original y plan de port
+
+- Inspeccionado el README y el árbol real de `qml/`, `scripts/` y `assets/` del repositorio original `lukpednoi/Claude-Panel`.
+- Confirmado que la mayoría de las vistas visuales usan Qt Quick estándar: `ClaudeExperience.qml`, `ClaudeStudioView.qml`, `ClaudeLoginView.qml`, las vistas de panes Studio, `ClawdMascot.qml`, `WelcomeBackdrop.qml` y `WelcomeHero.qml`. Son candidatas a reutilización, sujetas a pruebas de imports, shaders, fuentes y comportamiento.
+- Confirmado que `shell.qml` depende de `ShellRoot`, `Quickshell.screens`, `Quickshell.env`, `IpcHandler` y `Loader`; se necesita un host propio y un controlador de aplicación.
+- Confirmado que `ClaudeWelcomeOverlay.qml` depende de `PanelWindow` y `Quickshell.Wayland/WlrLayershell`; el overlay requiere implementación específica de Qt/Win32, no una sustitución textual.
+- `ClaudeStore.qml` mezcla estado de UI con `FileView`, `Process`, rutas XDG/Linux y llamadas a Bash/Python. Se separará la lógica visual del acceso al sistema y se expondrá mediante backend Rust.
+- `ClaudeTerminalView.qml` depende de `QMLTermWidget` y Bash. La terminal Windows requiere ConPTY y una capa visual compatible; ConPTY por sí solo no proporciona el widget.
+- `ClaudeUpdater.qml` y `PanelSfx.qml` tienen dependencias de shell Linux, curl/Python, notify-send y pw-play; quedan para fases posteriores con APIs Windows/Qt.
+- `scripts/bridge.py` conserva un esquema de eventos JSON reutilizable, pero su directorio runtime predeterminado y el descubrimiento de sesiones/rutas deben adaptarse y probarse en Windows.
+- Creado `WINDOWS_PORT_PLAN.md` con el mapa de reutilización, sustituciones y orden de implementación.
+- **Resultado:** auditoría estática ampliada; todavía no se ha portado ni ejecutado ningún componente visual original. El prototipo mínimo sigue siendo el único código probado en Windows.
