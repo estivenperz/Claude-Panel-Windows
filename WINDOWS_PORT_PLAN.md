@@ -38,7 +38,7 @@ La reutilización no se considera aprobada hasta compilar cada módulo en el hos
 | Componente original | Dependencia / problema | Sustitución prevista |
 |---|---|---|
 | `qml/shell.qml` | `ShellRoot`, `Quickshell.screens`, `Quickshell.env`, `IpcHandler` | Entrada Qt propia, controlador Rust y servicio de monitores |
-| `ClaudeWelcomeOverlay.qml` | `PanelWindow`, `WlrLayershell`, foco y máscara de entrada Wayland | Ventana Qt Quick más integración Win32 para topmost, foco, transparencia y regiones interactivas |
+| `ClaudeWelcomeOverlay.qml` | `PanelWindow`, `WlrLayershell`, foco y máscara de entrada Wayland | Ventana Qt Quick más integración Win32 para foco, transparencia y regiones interactivas |
 | `ClaudeStore.qml` | `FileView`, `Process`, XDG, rutas POSIX, Bash y Python | Backend Rust para configuración, archivos, procesos, eventos y sesiones |
 | `ClaudeTerminalView.qml` / `ClaudeTerminal.qml` | QMLTermWidget y Bash | ConPTY más una capa visual de terminal compatible con Qt |
 | `ClaudeUpdater.qml` | Bash, curl, Python, git, notify-send y XDG | Servicio de actualización Windows y notificaciones nativas |
@@ -50,7 +50,7 @@ La reutilización no se considera aprobada hasta compilar cada módulo en el hos
 
 1. **Host Rust + Qt:** crea la aplicación, registra objetos CXX-Qt, carga módulos QML, administra el cierre y centraliza el logging.
 2. **Controlador de panel:** expone a QML las operaciones open, close, toggle y el estado de visibilidad.
-3. **Servicio de ventanas y monitores:** encapsula enumeración de pantallas, pantalla activa, geometría, topmost, activación y comportamiento overlay. La integración Win32 se mantiene fuera de los componentes visuales.
+3. **Servicio de ventanas:** encapsula geometría, activación y comportamiento overlay. Windows gestiona la colocación normal en pantallas; la integración Win32 se mantiene fuera de los componentes visuales.
 4. **Servicios de datos:** configuración y preferencias en rutas Windows conocidas; lectura de estado y eventos; observación de archivos; lanzamiento y supervisión de procesos.
 5. **Interfaz QML:** reutiliza primero los componentes visuales estándar y recibe estado/acciones mediante propiedades, señales e invocables del backend.
 6. **Terminal:** proceso Claude Code mediante ConPTY; la elección del componente visual se hará con una prueba técnica separada.
@@ -71,10 +71,10 @@ La reutilización no se considera aprobada hasta compilar cada módulo en el hos
 
 Estado: primera prueba de ventana nativa publicada; validación manual pendiente.
 
-- [x] Crear ventana Qt sin bordes y con prioridad Always on Top.
-- [x] Enumerar pantallas mediante `Qt.application.screens` y permitir elegir monitor.
-- [ ] Validar en Windows que la ventana aparece sin marco y permanece por encima de otras ventanas.
-- [ ] Validar selección/centrado en cada monitor conectado.
+- [x] Crear ventana Qt sin bordes.
+- [x] Validar visualmente en Windows que la ventana aparece sin marco.
+- [x] Retirar Always on Top y el selector de monitores; usar comportamiento estándar de ventana Windows.
+- [ ] Recompilar y validar que otras ventanas pueden quedar por encima del panel.
 - [ ] Implementar overlay transparente con regiones interactivas selectivas mediante integración Win32.
 - [ ] Validar foco, activación, transparencia, cambios de resolución y desconexión de monitores.
 
