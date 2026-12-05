@@ -148,3 +148,13 @@ La inspección previa identificó estos componentes y dependencias:
 - Se conserva la ventana sin bordes, el botón Exit y las pruebas del controlador Rust ↔ QML.
 - **Commit:** `6cf7b44a12c0faaba6adc9c7e710c4716c22ee44`.
 - **Pendiente:** ejecutar de nuevo `cargo run` y confirmar que la ventana se comporta como una ventana normal, sin quedarse encima de otras aplicaciones. El Hito 4 sigue abierto.
+
+
+### 2026-12-05 — Primer experimento de overlay transparente
+
+- Añadida en `windows-prototype/qml/main.qml` una segunda ventana Qt independiente, fullscreen, transparente y con `Qt.WindowTransparentForInput`.
+- La ventana de panel existente se mantiene separada e interactiva; el overlay no dibuja contenido ni debe consumir eventos de ratón/teclado.
+- El experimento busca validar el paso de entrada a través de una superficie fullscreen antes de implementar hit-testing selectivo Win32.
+- **Commit:** `51f51bab0d8ee83574477f0b5e5d0be0ee4998c8`.
+- **Estado:** implementación publicada; pendiente compilar y probar en Windows. No se declara todavía validado el click-through ni la interacción de la tarjeta.
+- **Limitación:** esta primera capa deja pasar todos los eventos. La siguiente iteración deberá permitir capturar únicamente la región de la tarjeta/icono, reproduciendo el comportamiento del `mask` del overlay original.
