@@ -43,7 +43,7 @@ La inspección previa identificó estos componentes y dependencias:
 - [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
 - [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
 - [x] **Hito 3 — Host de aplicación:** compilación y ejecución verificadas en Windows; identidad de aplicación, rutas por usuario, logging, propiedades QML y acciones del controlador comprobadas manualmente.
-- [ ] **Hito 4 — Port de ventanas:** ventana sin bordes validada visualmente; se retiraron Always on Top y el selector de monitores por decisión de producto. Los últimos ajustes están publicados y pendientes de recompilación. El overlay transparente con zonas click-through requiere integración Win32.
+- [ ] **Hito 4 — Port de ventanas:** ventana sin bordes validada visualmente; se retiraron Always on Top y el selector de monitores por decisión de producto. Los últimos ajustes están publicados y pendientes de recompilación. El overlay fullscreen transparente se ha redefinido para capturar entrada en toda su superficie; pendiente validación en Windows.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
 - [ ] **Hito 6 — Terminal:** integrar ConPTY y validar interacción con Claude Code.
 - [ ] **Hito 7 — Paridad funcional/visual:** migrar el resto de funciones y ejecutar pruebas comparativas.
@@ -158,3 +158,14 @@ La inspección previa identificó estos componentes y dependencias:
 - **Commit:** `51f51bab0d8ee83574477f0b5e5d0be0ee4998c8`.
 - **Estado:** implementación publicada; pendiente compilar y probar en Windows. No se declara todavía validado el click-through ni la interacción de la tarjeta.
 - **Limitación:** esta primera capa deja pasar todos los eventos. La siguiente iteración deberá permitir capturar únicamente la región de la tarjeta/icono, reproduciendo el comportamiento del `mask` del overlay original.
+
+
+### 2026-12-05 — Corrección del modelo de interacción del overlay
+
+- Aclaración de producto: las zonas transparentes son transparentes únicamente en lo visual; no deben permitir interacción con el escritorio.
+- Se elimina la ventana secundaria `WindowTransparentForInput`, que era contraria al comportamiento solicitado.
+- La ventana raíz pasa a ocupar toda la pantalla, con fondo transparente y captura normal de entrada en toda su superficie.
+- La tarjeta visible se conserva como un rectángulo independiente centrado dentro de la superficie fullscreen.
+- Se actualizan el plan y la arquitectura para descartar click-through y regiones de entrada selectivas.
+- **Commit QML:** `d00ec1d1e7dd775455a0cd79e242db7b20265f9b`.
+- **Estado:** cambios publicados en `windows-port`; falta recompilar y verificar en Windows que la tarjeta se ve igual y que las zonas transparentes bloquean la interacción con el escritorio.
