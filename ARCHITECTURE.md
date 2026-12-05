@@ -40,9 +40,9 @@ Qt 6.12 documenta soporte para Windows 10 1809+ y Windows 11 x64 con MSVC 2022. 
 
 ## Sistema de compilación
 
-Base propuesta: CMake + Cargo + CXX-Qt.
+Para el prototipo inicial se eligió Cargo-only + CXX-Qt, porque la guía oficial de CXX-Qt lo recomienda como el camino más sencillo para empezar. CMake queda como opción para la fase de integración si el proyecto necesita un host C++ o una composición de build más compleja.
 
-CXX-Qt documenta integración con Cargo y CMake, requiere Rust, compilador C/C++, Qt y CMake 3.24 o posterior. Su guía de integración para MSVC advierte que los runtimes deben ser consistentes: usar el runtime Release (/MD) también para las configuraciones de depuración y mapear los componentes Qt a sus DLL Release cuando corresponda. Esta regla debe implementarse en la configuración de build y verificarse en el prototipo.
+CXX-Qt documenta integración con Cargo y CMake. Para el prototipo Cargo-only se requieren Rust, compilador C/C++ y Qt; CMake 3.24+ será necesario solo si adoptamos la integración CMake. Su guía de integración para MSVC advierte que los runtimes deben ser consistentes: usar el runtime Release (/MD) también para las configuraciones de depuración y mapear los componentes Qt a sus DLL Release cuando corresponda. Esta regla debe implementarse en la configuración de build y verificarse en el prototipo.
 
 ## Distribución
 
