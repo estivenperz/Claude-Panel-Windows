@@ -6,7 +6,7 @@ fn main() {
     let mut app = QGuiApplication::new();
     let mut engine = QQmlApplicationEngine::new();
 
-    if let Some(engine) = engine.as_mut() {
+    if let Some(mut engine) = engine.as_mut() {
         engine.as_mut().load(&QUrl::from(
             "qrc:/qt/qml/com/claude/panel/prototype/qml/main.qml",
         ));
