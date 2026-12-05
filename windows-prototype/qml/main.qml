@@ -11,7 +11,7 @@ Window {
     // First Windows windowing slice: a borderless, centered, always-on-top panel.
     // The original full-screen click-through overlay will be added after Win32 hit-testing.
     property var availableScreens: Qt.application.screens
-    property string selectedScreenName: screen ? screen.name : "Default"
+    screen: Qt.application.screens.length > 0 ? Qt.application.screens[0] : null
 
     width: screen ? Math.min(1380, Math.max(640, screen.geometry.width - 80)) : 1000
     height: screen ? Math.min(770, Math.max(520, screen.geometry.height - 80)) : 700
@@ -88,8 +88,12 @@ Window {
                 }
 
                 Button {
-                    text: "Hide"
-                    onClicked: root.visible = false
+                    text: "Center"
+                    onClicked: {
+                        if (!root.screen) return
+                        root.x = root.screen.geometry.x + Math.round((root.screen.geometry.width - root.width) / 2)
+                        root.y = root.screen.geometry.y + Math.round((root.screen.geometry.height - root.height) / 2)
+                    }
                 }
 
                 Button {
@@ -250,20 +254,4 @@ Window {
         }
     }
 
-    Shortcut {
-        sequence: "Escape"
-        onActivated: root.visible = false
-    }
-
-    Shortcut {
-        sequence: "Ctrl+Shift+C"
-        onActivated: root.visible = !root.visible
-    }
-
-    Component.onCompleted: {
-        if (root.availableScreens.length > 0) {
-            root.screen = root.availableScreens[0]
-            screenSelector.currentIndex = 0
-        }
-    }
 }
