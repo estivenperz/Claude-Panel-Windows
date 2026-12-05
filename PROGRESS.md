@@ -10,7 +10,7 @@
 - **Objetivo de la primera fase:** réplica funcional y visual del Claude Panel original en Windows; la expansión a múltiples agentes queda para una fase posterior.
 - **Arquitectura elegida:** Rust + Qt 6/QML.
 - **Plataforma:** aplicación nativa Windows 10/11, sin WSL.
-- **Estado de implementación:** prototipo mínimo compilado y ejecutado en Windows; comunicación Rust ↔ QML verificada manualmente.
+- **Estado de implementación:** host nativo Windows compilado y ejecutado; rutas, logging y comunicación Rust ↔ QML verificadas manualmente.
 - **Última actualización:** 2026-12-05.
 
 ## Decisiones confirmadas
@@ -42,7 +42,7 @@ La inspección previa identificó estos componentes y dependencias:
 
 - [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
 - [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
-- [ ] **Hito 3 — Host de aplicación:** primera capa implementada en Rust/QML (identidad, rutas por usuario, logging y controlador); pendiente de compilación y prueba manual en Windows.
+- [x] **Hito 3 — Host de aplicación:** compilación y ejecución verificadas en Windows; identidad de aplicación, rutas por usuario, logging, propiedades QML y acciones del controlador comprobadas manualmente.
 - [ ] **Hito 4 — Port de ventanas:** comportamiento del panel, overlay, topmost y detección de monitores.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
 - [ ] **Hito 6 — Terminal:** integrar ConPTY y validar interacción con Claude Code.
@@ -108,6 +108,17 @@ La inspección previa identificó estos componentes y dependencias:
 - Creado `WINDOWS_PORT_PLAN.md` con el mapa de reutilización, sustituciones y orden de implementación.
 - **Resultado:** auditoría estática ampliada; todavía no se ha portado ni ejecutado ningún componente visual original. El prototipo mínimo sigue siendo el único código probado en Windows.
 
+
+
+### 2026-12-05 — Hito 3: host nativo Windows validado
+
+- Sincronizada la rama local con los 13 commits pendientes de `origin/windows-port`.
+- Corregida la declaración del tipo `QString` en el puente CXX-Qt.
+- Corregidos los nombres expuestos a QML: propiedades `appStatus`, `dataDir`, `logFile` y método `resetCounter`.
+- En el equipo Windows, `cargo run` compiló y ejecutó correctamente el host. La consola confirmó el inicio, la inicialización del motor QML y el cierre limpio del event loop (código 0), sin errores QML.
+- Confirmación manual del usuario: la ventana muestra las rutas de datos y registro; el contador incrementa y Reset lo devuelve a cero.
+- **Resultado:** Hito 3 completado. Se valida el host de aplicación y el puente Rust ↔ QML; todavía no se ha portado la interfaz original.
+- **Siguiente paso:** iniciar el Hito 4 con un inventario de la ventana/panel original y definir la estrategia Windows para ventana flotante, topmost, overlay y monitores antes de portar vistas.
 
 ### 2026-12-05 — Primera implementación del host Windows
 
