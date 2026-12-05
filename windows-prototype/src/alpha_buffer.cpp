@@ -1,5 +1,6 @@
+#include "alpha_buffer.h"
 #include <QQuickWindow>
 
-void enable_quick_alpha_buffer() {
+extern "C" void enable_quick_alpha_buffer() {
     QQuickWindow::setDefaultAlphaBuffer(true);
 }
