@@ -25,6 +25,20 @@ Window {
         id: controller
     }
 
+    // Full-screen transparent input layer. Windows routes pointer input through
+    // this window to the panel below it or to the desktop outside the panel.
+    // This is the first native replacement for Quickshell's masked PanelWindow.
+    Window {
+        id: desktopOverlay
+
+        transientParent: root
+        screen: root.screen
+        visibility: Window.FullScreen
+        visible: true
+        color: "transparent"
+        flags: Qt.Window | Qt.FramelessWindowHint | Qt.WindowTransparentForInput
+    }
+
     Rectangle {
         anchors.fill: parent
         radius: 20
@@ -90,7 +104,7 @@ Window {
                 }
 
                 Label {
-                    text: "Standard window · Not always on top"
+                    text: "Transparent input overlay · Standard Windows stacking"
                     color: "#9bd5ae"
                     font.pixelSize: 12
                 }
@@ -127,7 +141,7 @@ Window {
 
                     Label {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "Frameless window · Standard Windows stacking"
+                        text: "Fullscreen click-through layer · Interactive panel remains below"
                         color: "#aaaeb8"
                         font.pixelSize: 13
                     }
@@ -200,7 +214,7 @@ Window {
 
             Label {
                 Layout.fillWidth: true
-                text: "Hito 4 · Primera prueba de ventana. El overlay transparente con zonas click-through se implementará con integración Win32."
+                text: "Hito 4 · Overlay fullscreen transparente con WindowTransparentForInput. La siguiente prueba valida el paso de clics al panel y al escritorio."
                 color: "#817a74"
                 font.pixelSize: 10
                 wrapMode: Text.Wrap
