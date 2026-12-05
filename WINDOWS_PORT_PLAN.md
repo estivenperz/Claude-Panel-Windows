@@ -38,7 +38,7 @@ La reutilización no se considera aprobada hasta compilar cada módulo en el hos
 | Componente original | Dependencia / problema | Sustitución prevista |
 |---|---|---|
 | `qml/shell.qml` | `ShellRoot`, `Quickshell.screens`, `Quickshell.env`, `IpcHandler` | Entrada Qt propia, controlador Rust y servicio de monitores |
-| `ClaudeWelcomeOverlay.qml` | `PanelWindow`, `WlrLayershell`, foco y máscara de entrada Wayland | Ventana Qt Quick más integración Win32 para foco, transparencia y regiones interactivas |
+| `ClaudeWelcomeOverlay.qml` | `PanelWindow`, `WlrLayershell`, foco y máscara de entrada Wayland | Ventana Qt Quick fullscreen con fondo transparente y captura de entrada en toda su superficie; las zonas transparentes no permiten interacción con el escritorio |
 | `ClaudeStore.qml` | `FileView`, `Process`, XDG, rutas POSIX, Bash y Python | Backend Rust para configuración, archivos, procesos, eventos y sesiones |
 | `ClaudeTerminalView.qml` / `ClaudeTerminal.qml` | QMLTermWidget y Bash | ConPTY más una capa visual de terminal compatible con Qt |
 | `ClaudeUpdater.qml` | Bash, curl, Python, git, notify-send y XDG | Servicio de actualización Windows y notificaciones nativas |
