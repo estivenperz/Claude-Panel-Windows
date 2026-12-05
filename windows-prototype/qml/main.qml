@@ -8,15 +8,17 @@ import com.claude.panel.prototype 1.0
 Window {
     id: root
 
-    // First Windows windowing slice: a centered, borderless standard window.
+    // Full-screen transparent surface. It intentionally remains input-active:
+    // transparent pixels are visual only and must NOT pass input to the desktop.
     screen: Qt.application.screens.length > 0 ? Qt.application.screens[0] : null
 
-    width: screen ? Math.min(1380, Math.max(640, screen.width - 80)) : 1000
-    height: screen ? Math.min(770, Math.max(520, screen.height - 80)) : 700
-    x: screen ? screen.virtualX + Math.round((screen.width - width) / 2) : 100
-    y: screen ? screen.virtualY + Math.round((screen.height - height) / 2) : 100
+    x: screen ? screen.virtualX : 0
+    y: screen ? screen.virtualY : 0
+    width: screen ? screen.width : 1280
+    height: screen ? screen.height : 720
 
     visible: true
+    visibility: Window.FullScreen
     title: "Claude Panel"
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
@@ -25,22 +27,13 @@ Window {
         id: controller
     }
 
-    // Full-screen transparent input layer. Windows routes pointer input through
-    // this window to the panel below it or to the desktop outside the panel.
-    // This is the first native replacement for Quickshell's masked PanelWindow.
-    Window {
-        id: desktopOverlay
-
-        transientParent: root
-        screen: root.screen
-        visibility: Window.FullScreen
-        visible: true
-        color: "transparent"
-        flags: Qt.Window | Qt.FramelessWindowHint | Qt.WindowTransparentForInput
-    }
-
+    // Visible panel card. The rest of the fullscreen window stays visually
+    // transparent but continues to own input, matching the requested behavior.
     Rectangle {
-        anchors.fill: parent
+        id: panelCard
+        width: Math.min(1380, Math.max(640, root.width - 80))
+        height: Math.min(770, Math.max(520, root.height - 80))
+        anchors.centerIn: parent
         radius: 20
         color: "#0A0807"
         border.width: 1
@@ -104,7 +97,7 @@ Window {
                 }
 
                 Label {
-                    text: "Transparent input overlay · Standard Windows stacking"
+                    text: "Fullscreen transparent surface · Input captured"
                     color: "#9bd5ae"
                     font.pixelSize: 12
                 }
@@ -141,7 +134,7 @@ Window {
 
                     Label {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "Fullscreen click-through layer · Interactive panel remains below"
+                        text: "Transparent outside the card · Desktop input remains blocked"
                         color: "#aaaeb8"
                         font.pixelSize: 13
                     }
@@ -214,7 +207,7 @@ Window {
 
             Label {
                 Layout.fillWidth: true
-                text: "Hito 4 · Overlay fullscreen transparente con WindowTransparentForInput. La siguiente prueba valida el paso de clics al panel y al escritorio."
+                text: "Hito 4 · Superficie fullscreen transparente e input-activa. Las zonas transparentes no permiten interactuar con el escritorio."
                 color: "#817a74"
                 font.pixelSize: 10
                 wrapMode: Text.Wrap
