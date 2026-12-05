@@ -8,9 +8,7 @@ import com.claude.panel.prototype 1.0
 Window {
     id: root
 
-    // First Windows windowing slice: a borderless, centered, always-on-top panel.
-    // The original full-screen click-through overlay will be added after Win32 hit-testing.
-    property var availableScreens: Qt.application.screens
+    // First Windows windowing slice: a centered, borderless standard window.
     screen: Qt.application.screens.length > 0 ? Qt.application.screens[0] : null
 
     width: screen ? Math.min(1380, Math.max(640, screen.width - 80)) : 1000
@@ -21,7 +19,7 @@ Window {
     visible: true
     title: "Claude Panel"
     color: "transparent"
-    flags: Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
+    flags: Qt.Window | Qt.FramelessWindowHint
 
     PanelController {
         id: controller
@@ -62,40 +60,6 @@ Window {
                     }
                 }
 
-                Label {
-                    text: "MONITOR"
-                    color: "#aaaeb8"
-                    font.pixelSize: 10
-                    font.bold: true
-                }
-
-                ComboBox {
-                    id: screenSelector
-                    Layout.preferredWidth: 190
-                    model: root.availableScreens
-                    textRole: "name"
-                    currentIndex: 0
-
-                    onActivated: function(index) {
-                        if (index < 0 || index >= root.availableScreens.length)
-                            return
-                        root.screen = root.availableScreens[index]
-                        root.x = root.screen.virtualX
-                            + Math.round((root.screen.width - root.width) / 2)
-                        root.y = root.screen.virtualY
-                            + Math.round((root.screen.height - root.height) / 2)
-                    }
-                }
-
-                Button {
-                    text: "Center"
-                    onClicked: {
-                        if (!root.screen) return
-                        root.x = root.screen.virtualX + Math.round((root.screen.width - root.width) / 2)
-                        root.y = root.screen.virtualY + Math.round((root.screen.height - root.height) / 2)
-                    }
-                }
-
                 Button {
                     text: "Exit"
                     onClicked: Qt.quit()
@@ -126,18 +90,8 @@ Window {
                 }
 
                 Label {
-                    text: "Always on top"
+                    text: "Standard window · Not always on top"
                     color: "#9bd5ae"
-                    font.pixelSize: 12
-                }
-
-                Label {
-                    text: root.screen
-                        ? root.screen.name + " · "
-                          + root.screen.width + " × "
-                          + root.screen.height
-                        : "Screen unavailable"
-                    color: "#aaaeb8"
                     font.pixelSize: 12
                 }
 
@@ -173,7 +127,7 @@ Window {
 
                     Label {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "Monitor selection · Frameless window · Always on top"
+                        text: "Frameless window · Standard Windows stacking"
                         color: "#aaaeb8"
                         font.pixelSize: 13
                     }
