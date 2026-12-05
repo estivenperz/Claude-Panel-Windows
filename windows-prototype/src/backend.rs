@@ -12,15 +12,16 @@ pub mod qobject {
         #[qobject]
         #[qml_element]
         #[qproperty(i32, counter)]
-        #[qproperty(QString, app_status)]
-        #[qproperty(QString, data_dir)]
-        #[qproperty(QString, log_file)]
+        #[qproperty(QString, app_status, cxx_name = "appStatus")]
+        #[qproperty(QString, data_dir, cxx_name = "dataDir")]
+        #[qproperty(QString, log_file, cxx_name = "logFile")]
         type PanelController = super::PanelControllerRust;
 
         #[qinvokable]
         fn increment(self: Pin<&mut Self>);
 
         #[qinvokable]
+        #[cxx_name = "resetCounter"]
         fn reset_counter(self: Pin<&mut Self>);
     }
 }
