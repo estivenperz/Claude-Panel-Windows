@@ -13,8 +13,8 @@ fn main() {
         return;
     };
 
-    app.set_application_name(&QString::from("ClaudePanel"));
-    app.set_application_display_name(&QString::from("Claude Panel"));
+    app.as_mut().set_application_name(&QString::from("ClaudePanel"));
+    app.as_mut().set_application_display_name(&QString::from("Claude Panel"));
 
     let mut engine = QQmlApplicationEngine::new();
     if let Some(mut engine) = engine.as_mut() {
