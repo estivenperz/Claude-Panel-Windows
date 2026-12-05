@@ -69,10 +69,14 @@ La reutilización no se considera aprobada hasta compilar cada módulo en el hos
 
 ### Hito 4 — Ventana y monitores
 
-- Enumerar monitores y geometría.
-- Crear la ventana overlay.
-- Validar topmost, activación, foco, transparencia y regiones de entrada.
-- Verificar múltiples monitores y cambios de resolución.
+Estado: primera prueba de ventana nativa publicada; validación manual pendiente.
+
+- [x] Crear ventana Qt sin bordes y con prioridad Always on Top.
+- [x] Enumerar pantallas mediante `Qt.application.screens` y permitir elegir monitor.
+- [ ] Validar en Windows que la ventana aparece sin marco y permanece por encima de otras ventanas.
+- [ ] Validar selección/centrado en cada monitor conectado.
+- [ ] Implementar overlay transparente con regiones interactivas selectivas mediante integración Win32.
+- [ ] Validar foco, activación, transparencia, cambios de resolución y desconexión de monitores.
 
 ### Hito 5 — Integración de la UI
 
