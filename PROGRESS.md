@@ -43,7 +43,7 @@ La inspección previa identificó estos componentes y dependencias:
 - [x] **Hito 1 — Validación técnica:** Qt 6, CXX-Qt, Rust y toolchain MSVC comprobados mediante compilación y ejecución local.
 - [x] **Hito 2 — Prototipo mínimo:** ventana Qt Quick/QML abierta; botón QML invoca backend Rust y contador incrementa correctamente.
 - [x] **Hito 3 — Host de aplicación:** compilación y ejecución verificadas en Windows; identidad de aplicación, rutas por usuario, logging, propiedades QML y acciones del controlador comprobadas manualmente.
-- [ ] **Hito 4 — Port de ventanas:** comportamiento del panel, overlay, topmost y detección de monitores.
+- [ ] **Hito 4 — Port de ventanas:** primera prueba publicada con ventana sin bordes, Always on Top y selección de monitor; pendiente de compilación y validación manual en Windows. El overlay transparente con zonas click-through requiere integración Win32.
 - [ ] **Hito 5 — Datos y sesiones:** migrar almacenamiento, rutas, eventos y estado de Claude.
 - [ ] **Hito 6 — Terminal:** integrar ConPTY y validar interacción con Claude Code.
 - [ ] **Hito 7 — Paridad funcional/visual:** migrar el resto de funciones y ejecutar pruebas comparativas.
@@ -119,6 +119,15 @@ La inspección previa identificó estos componentes y dependencias:
 - Confirmación manual del usuario: la ventana muestra las rutas de datos y registro; el contador incrementa y Reset lo devuelve a cero.
 - **Resultado:** Hito 3 completado. Se valida el host de aplicación y el puente Rust ↔ QML; todavía no se ha portado la interfaz original.
 - **Siguiente paso:** iniciar el Hito 4 con un inventario de la ventana/panel original y definir la estrategia Windows para ventana flotante, topmost, overlay y monitores antes de portar vistas.
+
+### 2026-12-05 — Inicio del Hito 4: ventana nativa Windows
+
+- Reemplazada la ventana de diagnóstico básica por una primera ventana de panel Qt sin bordes, con `WindowStaysOnTopHint` y estilo `Tool`.
+- Añadida selección entre las pantallas expuestas por `Qt.application.screens`; la ventana se centra en el monitor elegido y muestra su nombre y resolución.
+- Añadido control para volver a centrar la ventana en el monitor actual.
+- Conservados los datos del host, el registro y los controles de prueba Rust ↔ QML para no perder las verificaciones anteriores.
+- **Estado:** implementación publicada en `windows-port`; pendiente de `cargo run` y validación visual/funcional del usuario en Windows. No se marca el hito como completado.
+- **Límite conocido:** esta primera ventana no implementa todavía la capa fullscreen transparente ni el hit-testing selectivo del overlay original. Se resolverá con una capa Win32 separada, después de validar la ventana base.
 
 ### 2026-12-05 — Primera implementación del host Windows
 
